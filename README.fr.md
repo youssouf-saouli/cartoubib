@@ -18,10 +18,10 @@ En français et en anglais. Sans compte, sans cookie, sans suivi, sans nom de m�
 
 ## Le lancer sur votre ordinateur
 
-- **Windows :** double-cliquez sur `run.bat`
-- **macOS / Linux :** `./run.sh`
+- **Windows :** double-cliquez sur `scripts/run.bat`
+- **macOS / Linux :** `./scripts/run.sh`
 
-Il s'ouvre sur http://localhost:8090. Seul Python est nécessaire, sans bibliothèque à installer. Guide débutant : [INSTALL.fr.md](INSTALL.fr.md).
+Il s'ouvre sur http://localhost:8090. Seul Python est nécessaire, sans bibliothèque à installer. Guide débutant : [INSTALL.fr.md](docs/INSTALL.fr.md).
 
 ## Données
 
@@ -33,7 +33,7 @@ Il s'ouvre sur http://localhost:8090. Seul Python est nécessaire, sans biblioth
 | Commerces, services, généralistes dans la commune | Insee, BPE | 2025 |
 | Contours | data.gouv.fr | 2026 |
 
-Licences : [DATA-LICENSES.md](DATA-LICENSES.md). Définitions, règles et limites sont sur la page Méthode du site.
+Licences : [DATA-LICENSES.md](docs/DATA-LICENSES.md). Définitions, règles et limites sont sur la page Méthode du site.
 
 **Principales limites.** L'indice ne dit rien des délais d'attente ni des médecins qui refusent de nouveaux patients. Il ne couvre pas Mayotte. L'Insee ne diffuse pas les revenus des plus petites communes : le site affiche alors « n.d. », jamais une estimation.
 
@@ -53,7 +53,7 @@ tests/                calculs, fichiers publiés, comparaison avec les fichiers 
 Reconstruire les données (environ 400 Mo à télécharger) :
 
 ```bash
-pip install -r requirements-build.txt
+pip install -r pipeline/requirements.txt
 npm install --no-save mapshaper@0.8.26
 python -m pipeline.sources && python -m pipeline.build && python -m pipeline.geo
 ```

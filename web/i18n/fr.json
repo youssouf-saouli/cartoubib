@@ -19,7 +19,7 @@
  "map.reset": "Toute la France",
  "map.hint": "Ctrl + molette pour zoomer",
  "map.loading": "Chargement de la carte…",
- "map.error": "Les données n'ont pas pu être chargées. Rechargez la page ; en local, lancez le site avec run.bat ou run.sh.",
+ "map.error": "Les données n'ont pas pu être chargées. Rechargez la page ; en local, lancez le site avec scripts/run.bat ou scripts/run.sh.",
  "legend.title": "Consultations de généraliste accessibles, par habitant et par an (2024)",
  "legend.none": "Pas d'indice",
  "legend.share": "{n} % des habitants",

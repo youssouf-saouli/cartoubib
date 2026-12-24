@@ -15,8 +15,8 @@ On GitHub, click **Code**, then **Download ZIP**, and unzip it.
 
 | System | What to do |
 |---|---|
-| Windows | Double-click `run.bat` |
-| macOS / Linux | Open a terminal in the folder and run `./run.sh` |
+| Windows | Double-click `scripts/run.bat` |
+| macOS / Linux | Open a terminal in the folder and run `./scripts/run.sh` |
 
 Your browser opens http://localhost:8090. To stop, press `Ctrl + C` in the terminal window.
 
@@ -25,6 +25,6 @@ Your browser opens http://localhost:8090. To stop, press `Ctrl + C` in the termi
 | Problem | Fix |
 |---|---|
 | `python` is not recognised | Reinstall Python and tick "Add python.exe to PATH" |
-| `./run.sh: Permission denied` | Run `chmod +x run.sh` once |
+| `./scripts/run.sh: Permission denied` | Run `chmod +x scripts/run.sh` once |
 | Port 8090 already in use | `python scripts/serve.py 8091` |
-| Empty page after double-clicking `index.html` | Browsers block this: use `run.bat` or `run.sh` |
+| Empty page after double-clicking `index.html` | Browsers block this: use `scripts/run.bat` or `scripts/run.sh` |

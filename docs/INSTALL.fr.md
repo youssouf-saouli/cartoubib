@@ -15,8 +15,8 @@ Sur GitHub, cliquez sur **Code**, puis **Download ZIP**, et décompressez le fic
 
 | Système | Que faire |
 |---|---|
-| Windows | Double-cliquez sur `run.bat` |
-| macOS / Linux | Ouvrez un terminal dans le dossier et tapez `./run.sh` |
+| Windows | Double-cliquez sur `scripts/run.bat` |
+| macOS / Linux | Ouvrez un terminal dans le dossier et tapez `./scripts/run.sh` |
 
 Votre navigateur ouvre http://localhost:8090. Pour arrêter : `Ctrl + C` dans la fenêtre du terminal.
 
@@ -25,6 +25,6 @@ Votre navigateur ouvre http://localhost:8090. Pour arrêter : `Ctrl + C` dans la
 | Problème | Solution |
 |---|---|
 | `python` n'est pas reconnu | Réinstallez Python en cochant « Add python.exe to PATH » |
-| `./run.sh: Permission denied` | Tapez une fois `chmod +x run.sh` |
+| `./scripts/run.sh: Permission denied` | Tapez une fois `chmod +x scripts/run.sh` |
 | Le port 8090 est déjà pris | `python scripts/serve.py 8091` |
-| Page vide en ouvrant `index.html` | Les navigateurs bloquent cette méthode : utilisez `run.bat` ou `run.sh` |
+| Page vide en ouvrant `index.html` | Les navigateurs bloquent cette méthode : utilisez `scripts/run.bat` ou `scripts/run.sh` |

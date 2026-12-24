@@ -18,10 +18,10 @@ English and French. No account, no cookie, no tracking, no doctor's name. The na
 
 ## Run it on your computer
 
-- **Windows:** double-click `run.bat`
-- **macOS / Linux:** `./run.sh`
+- **Windows:** double-click `scripts/run.bat`
+- **macOS / Linux:** `./scripts/run.sh`
 
-It opens http://localhost:8090. Only Python is needed, with no library to install. Beginner guide: [INSTALL.md](INSTALL.md).
+It opens http://localhost:8090. Only Python is needed, with no library to install. Beginner guide: [INSTALL.md](docs/INSTALL.md).
 
 ## Data
 
@@ -33,7 +33,7 @@ It opens http://localhost:8090. Only Python is needed, with no library to instal
 | Shops, services, GPs in the town | INSEE, BPE | 2025 |
 | Boundaries | data.gouv.fr | 2026 |
 
-Licences: [DATA-LICENSES.md](DATA-LICENSES.md). Definitions, rules and limits are on the site's Method page.
+Licences: [DATA-LICENSES.md](docs/DATA-LICENSES.md). Definitions, rules and limits are on the site's Method page.
 
 **Main limits.** The index says nothing about waiting times or whether a GP takes new patients. It does not cover Mayotte. INSEE does not release income for the smallest towns: the site then shows "n/a", never an estimate.
 
@@ -53,7 +53,7 @@ tests/                calculations, published files, comparison with the raw fil
 Rebuild the data (about 400 MB to download):
 
 ```bash
-pip install -r requirements-build.txt
+pip install -r pipeline/requirements.txt
 npm install --no-save mapshaper@0.8.26
 python -m pipeline.sources && python -m pipeline.build && python -m pipeline.geo
 ```

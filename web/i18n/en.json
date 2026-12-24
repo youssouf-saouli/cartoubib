@@ -19,7 +19,7 @@
  "map.reset": "All of France",
  "map.hint": "Ctrl + scroll to zoom",
  "map.loading": "Loading the map…",
- "map.error": "The data could not be loaded. Reload the page; on your computer, start the site with run.bat or run.sh.",
+ "map.error": "The data could not be loaded. Reload the page; on your computer, start the site with scripts/run.bat or scripts/run.sh.",
  "legend.title": "GP visits within reach, per resident per year (2024)",
  "legend.none": "No index",
  "legend.share": "{n}% of residents",
