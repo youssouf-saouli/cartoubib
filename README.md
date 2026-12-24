@@ -4,7 +4,7 @@
 
 🇫🇷 [Version française](README.fr.md)
 
-**Live site: https://yous-ai.github.io/cartoubib/**
+**Live site: https://youssouf-saouli.github.io/cartoubib/**
 
 ![Map of France coloured by access to GPs](docs/screenshots/desktop-en-home.png)
 
@@ -67,4 +67,4 @@ Tests: `python -m pytest -q` and `node --test tests/*.test.mjs`. The comparison 
 
 ## Licence
 
-Code: MIT, © 2026 Youssouf SAOULI ([yous-ai](https://github.com/yous-ai)). Independent project, not affiliated with the French State, DREES or INSEE.
+Code: MIT, © 2026 Youssouf SAOULI ([youssouf-saouli](https://github.com/youssouf-saouli)). Independent project, not affiliated with the French State, DREES or INSEE.

@@ -4,7 +4,7 @@
 
 🇬🇧 [English version](README.md)
 
-**Site en ligne : https://yous-ai.github.io/cartoubib/**
+**Site en ligne : https://youssouf-saouli.github.io/cartoubib/**
 
 ![Carte de France colorée selon l'accès aux généralistes](docs/screenshots/desktop-fr-home.png)
 
@@ -67,4 +67,4 @@ Tests : `python -m pytest -q` et `node --test tests/*.test.mjs`. La comparaison 
 
 ## Licence
 
-Code : MIT, © 2026 Youssouf SAOULI ([yous-ai](https://github.com/yous-ai)). Projet indépendant, sans lien avec l'État, la DREES ou l'Insee.
+Code : MIT, © 2026 Youssouf SAOULI ([youssouf-saouli](https://github.com/youssouf-saouli)). Projet indépendant, sans lien avec l'État, la DREES ou l'Insee.
