@@ -3,7 +3,7 @@ import { COLORS, TerritoryMap } from './map.js';
 import { lang, num, startI18n, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const EXAMPLES = ['48095', '92050', '29019', '97411'];
+const EXAMPLES = ['48095', '59350', '29019', '97411'];
 const CITY_PARTS = { 75056: [75101, 75120], 69123: [69381, 69389], 13055: [13201, 13216] };
 const state = { table: null, ref: null, detail: null, index: new Map(), current: null, search: null };
 const missing = (x) => x === null || x === undefined;
