@@ -1,0 +1,237 @@
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(../fonts/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url(../fonts/alegreya-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/alegreya-latin-500-italic.woff2) format("woff2")}
+
+/* Palette: a French hiking map. Woodland green paper, water, trail magenta. The sign red is kept for the town sign. */
+:root{
+  --bg:#EEF3EA; --surf:#FFFFFF; --ink:#17261E; --muted:#4A5B51; --line:#B9C8B9;
+  --pri:#8F1152; --pri-dark:#6E0B3F; --green:#1C6640; --water:#D3E5EA; --sign:#C0182B; --cartouche:#FFD84A;
+  --body:"Alegreya Sans","Gill Sans",sans-serif; --ital:"Alegreya",Georgia,serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 var(--body);font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:clamp(2.1rem,1.5rem + 1.9vw,3.1rem);line-height:1.02;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.2;font-weight:800}
+a{color:var(--pri);text-underline-offset:3px}
+a:hover{color:var(--pri-dark)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surf);padding:12px 16px;z-index:9}
+.skip:focus{left:8px;top:8px}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:flex;align-items:center;gap:8px 28px;padding:6px 28px;border-bottom:1px solid var(--ink);background:var(--surf)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink)}
+.brand img{display:block;height:42px;width:auto}
+.top nav{display:flex;gap:22px;margin-right:auto}
+.top nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--pri)}
+.top nav a:hover{box-shadow:inset 0 -3px var(--line)}
+.langs{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.langs button{min-width:44px;min-height:44px;border:0;background:none;font-weight:500}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.langs button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+
+.stage{display:grid;grid-template-columns:minmax(380px,31vw) 1fr;grid-template-rows:1fr auto;border-bottom:1px solid var(--ink);min-height:calc(100vh - 57px)}
+.panel{padding:30px 28px 28px;display:flex;flex-direction:column;gap:22px;grid-row:1/3;border-right:1px solid var(--ink)}
+.mapbox{position:relative;min-height:520px;background:var(--water)}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-x pan-y;cursor:crosshair}
+.mapbox canvas:focus-visible{outline-offset:-4px}
+.map-state,.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surf);border:1px solid var(--ink);padding:8px 16px;border-radius:4px;max-width:90%}
+.map-state.error{border-color:var(--sign)}
+.hint{top:24px;transform:translateX(-50%);pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:6px 11px;border-radius:4px;display:grid;line-height:1.25;white-space:nowrap}
+.zoom{position:absolute;right:14px;top:14px;display:grid;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.zoom button{width:44px;height:44px;border:0;background:var(--surf);display:grid;place-items:center}
+.zoom button+button{border-top:1px solid var(--line)}
+.zoom button:hover{background:var(--bg)}
+.zoom button:focus-visible{outline-offset:-4px}
+.zoom svg{width:20px;height:20px}
+
+.search{position:relative}
+.search label{display:block;font-weight:700;margin-bottom:6px}
+.search input{width:100%;height:54px;padding:0 16px;font-size:1.25rem;background:var(--surf);border:2px solid var(--ink);border-radius:4px}
+.search input::placeholder{color:var(--muted);opacity:1}
+#hits{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:4px;background:var(--surf);border:2px solid var(--ink);border-radius:4px;max-height:390px;overflow:auto}
+#hits li{padding:7px 16px;min-height:48px;display:grid;line-height:1.2;align-content:center;cursor:pointer}
+#hits li span{color:var(--muted);font-size:1rem}
+#hits li+li{border-top:1px solid var(--line)}
+#hits li[aria-selected=true],#hits li:hover{background:var(--bg)}
+#hits li.none{cursor:default;background:none}
+#home,#place{display:grid;gap:20px}
+.lead{font-size:1.2rem;max-width:34em}
+.facts{display:grid;gap:14px;border-top:1px solid var(--ink);padding-top:16px}
+.facts div{display:grid;grid-template-columns:5.4rem 1fr;align-items:start;gap:12px}
+.facts dt{font-size:2.2rem;line-height:1;font-weight:800;color:var(--pri);white-space:nowrap}
+.facts dd{line-height:1.35}
+.link{border:0;background:none;padding:0 4px;min-height:44px;color:var(--pri);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.link:hover{color:var(--pri-dark)}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+
+/* The town-entrance sign: white, red border, with the department on its yellow plate. */
+.sign-post{display:grid;justify-items:start}
+.cartouche{background:var(--cartouche);border:2px solid var(--ink);border-radius:4px;padding:1px 10px;font-weight:700;margin:0 0 -2px 14px;white-space:pre}
+.sign{background:#fff;border:6px solid var(--sign);border-radius:10px;padding:8px 20px 9px;font-size:2.1rem;line-height:1.05;font-weight:800;max-width:100%;overflow-wrap:anywhere;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.sign.long{font-size:1.55rem}
+.pop{color:var(--muted);margin-top:-8px}
+.reading{display:grid;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dot,.swatch{flex:none;display:inline-block;width:15px;height:15px;border:1px solid var(--ink);border-radius:50%}
+.nodata{background:repeating-linear-gradient(135deg,#E3E6E1 0 3px,#7B8980 3px 4.4px)}
+.verdict{font-size:1.5rem;font-weight:800;line-height:1.1}
+.verdict .dot{width:20px;height:20px}
+.big{display:flex;align-items:center;gap:14px;line-height:1.25}
+.big strong{font-size:4.6rem;line-height:.85;font-weight:800;letter-spacing:-.03em}
+.big span{max-width:12em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;background:var(--surf);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:var(--bg);color:var(--ink)}
+.btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.primary:hover{background:var(--pri-dark);border-color:var(--pri-dark)}
+
+.legend{background:var(--surf);padding:12px 20px 14px;border-top:1px solid var(--ink)}
+.legend h2{font-size:1.0625rem;letter-spacing:0;font-weight:700;margin-bottom:8px}
+.legend ol{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 12px}
+.legend li{display:grid;line-height:1.25;font-size:1rem;align-content:start}
+.legend .swatch{width:100%;height:14px;border-radius:0;margin-bottom:5px}
+.legend .share{color:var(--muted)}
+
+#diagnosis{padding:0 28px;max-width:1160px;margin:0 auto}
+#diagnosis>section{padding:44px 0;border-bottom:1px solid var(--line);display:grid;gap:20px}
+#diagnosis>section>*{min-width:0}
+#diag-title{font-size:clamp(2rem,1.4rem + 2vw,3rem);line-height:1.05;outline-offset:6px}
+.story{max-width:44em;display:grid;gap:12px}
+.story p:first-child{font-size:1.375rem;line-height:1.5}
+.note{border:1px solid var(--ink);background:var(--surf);padding:10px 14px;border-radius:4px}
+.small{font-size:1rem;color:var(--muted);max-width:52em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.points{border-top:4px solid var(--pri);padding-top:12px}
+.points.strong{border-color:var(--green)}
+.points li{padding:7px 0;line-height:1.35}
+.points li+li{border-top:1px solid var(--line)}
+.ruler{width:100%;height:auto;display:block}
+.ruler text{fill:var(--ink);stroke:none;font-family:var(--body);font-weight:500}
+.ruler .tick{font-size:15px;fill:var(--muted)}
+.ruler .mark{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.ruler .mark.here{font-weight:800}
+.sheet .ruler .mark{stroke:#fff}
+.trend-row{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end}
+.trend-row p{max-width:26em}
+table{border-collapse:collapse;text-align:left}
+th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);line-height:1.25}
+.trend caption{text-align:left;font-weight:800;font-size:1.25rem}
+.trend td,.trend thead th{text-align:right;padding-left:22px}
+.trend tbody th{font-weight:500}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.services li{display:grid;grid-template-columns:26px 1fr;gap:0 10px;padding:11px 14px;border:1px solid var(--ink);border-radius:4px;background:var(--surf);font-weight:700;line-height:1.2}
+.services svg{width:24px;height:24px;color:var(--green);grid-row:1/3;align-self:center}
+.services .state{font-weight:400;font-size:1rem;color:var(--muted)}
+.services .no{background:none;border-style:dashed;border-color:var(--muted);font-weight:500}
+.services .no svg{color:var(--pri)}
+.cmp,.peers{width:100%}
+.cmp td,.cmp thead th:not(:first-child),.peers td:not(:last-child),.peers thead th:not(:first-child):not(:last-child){text-align:right}
+.cmp thead th{vertical-align:bottom;border-bottom:2px solid var(--ink)}
+.peers thead th{border-bottom:2px solid var(--ink)}
+.cmp tbody th,.peers tbody th{font-weight:500}
+.cmp .grp th{font-weight:800;padding-top:20px;font-size:1.1875rem}
+.cmp td.here{font-weight:800}
+.cmp td,.cmp thead th:not(:first-child){width:15%}
+.peers small{color:var(--muted);font-size:1rem}
+.peers a{display:inline-flex;min-height:32px;align-items:center}
+.peers td:last-child,.peers thead th:last-child{padding-left:32px}
+
+footer{padding:36px 28px 44px;max-width:1160px;margin:0 auto;display:grid;gap:12px;font-size:1.0625rem}
+footer h2{font-size:1.25rem}
+footer li{padding:4px 0;max-width:60em}
+footer li a{color:var(--ink)}
+footer p{max-width:60em}
+footer p a{margin-right:24px;display:inline-flex;min-height:44px;align-items:center}
+
+.method{max-width:760px;margin:0 auto;padding:44px 28px 20px}
+.method article{display:grid;gap:16px}
+.method h1{margin-bottom:8px}
+.method h2{margin-top:30px;padding-top:22px;border-top:1px solid var(--ink)}
+.method h3{margin-top:10px}
+.method ul,.method ol{padding-left:1.2em;display:grid;gap:8px}
+.method ul{list-style:disc}
+.method ol{list-style:decimal}
+.method table{width:100%}
+.method .scroll{overflow-x:auto}
+.method .intro{font-size:1.3125rem;line-height:1.45}
+
+.sheet{display:none}
+
+@media (max-width:1100px){
+  .legend ol{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;grid-template-rows:auto;min-height:0}
+  .panel{grid-row:auto;border-right:0;border-bottom:1px solid var(--ink);padding:24px 20px}
+  .mapbox{height:min(68vh,620px);min-height:380px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  #diagnosis,footer{padding-left:20px;padding-right:20px}
+  .top{padding:4px 20px}
+}
+@media (max-width:640px){
+  body{font-size:1.0625rem}
+  .top{gap:0 16px;flex-wrap:wrap}
+  .brand{order:-2}
+  .langs{order:-1;margin-left:auto}
+  .top nav{width:100%}
+  .two{grid-template-columns:1fr}
+  .legend ol{grid-template-columns:repeat(2,1fr);gap:10px 14px}
+  .story p:first-child{font-size:1.1875rem}
+  .big strong{font-size:3.9rem}
+  .facts div{grid-template-columns:4.6rem 1fr}
+  .services li{padding:10px}
+  .mapbox{height:54vh}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cmp,.cmp tbody{display:block}
+  .cmp tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+  .cmp tr.grp{border-bottom:2px solid var(--ink);padding-bottom:4px}
+  .cmp th,.cmp td{border:0;padding:3px 0;width:auto!important}
+  .cmp tbody th{grid-column:1/3;font-weight:700}
+  .cmp .grp th{padding-top:14px}
+  .cmp td{display:flex;justify-content:space-between;gap:10px;padding-right:14px}
+  .cmp td:nth-child(odd){padding-right:0;padding-left:14px;border-left:1px solid var(--line)}
+  .cmp td::before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left;font-size:1rem}
+  .peers td:last-child,.peers thead th:last-child{padding-left:12px}
+  .peers td:nth-child(2),.peers thead th:nth-child(2){display:none}
+  .cmp td{white-space:nowrap}
+  .cmp td::before{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+@page{size:A4;margin:11mm 13mm}
+@media print{
+  body{background:#fff;font-size:9.6pt;line-height:1.32;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body:has(.sheet:not(:empty))>*:not(.sheet){display:none!important}
+  .top,.skip,.zoom,.search{display:none!important}
+  .sheet:not(:empty){display:grid;gap:7px}
+  .sheet-head{display:grid;grid-template-columns:1fr 74mm;gap:8mm;align-items:start}
+  .sheet-head>div{display:grid;gap:5px}
+  .sheet-head img{width:74mm;height:46mm;object-fit:cover;border:1px solid var(--ink)}
+  .sheet .kicker{display:flex;align-items:center;gap:4mm;font:italic 500 11pt/1 var(--ital)}
+  .sheet .kicker img{width:auto;height:8.5mm;border:0}
+  .sheet .sign{font-size:19pt;border-width:4px;padding:4px 12px;box-shadow:none}
+  .sheet .sign.long{font-size:14pt}
+  .sheet .verdict{font-size:13pt}
+  .sheet .big strong{font-size:30pt}
+  .sheet h2{font-size:13pt}
+  .sheet-text{font-size:10.4pt}
+  .sheet .ruler{max-height:36mm}
+  .sheet .cmp th,.sheet .cmp td{padding:1.4px 8px 1.4px 0;border-bottom:.5px solid var(--line)}
+  .sheet .cmp th:first-child{width:46%}
+  .sheet .cmp td,.sheet .cmp thead th:not(:first-child){width:13.5%}
+  .sheet .cmp .grp th{padding-top:4px;font-size:10pt}
+  .sheet .chip .dot{width:12px;height:12px}
+  .sheet-foot{font-size:7.6pt;line-height:1.25;color:var(--muted)}
+}

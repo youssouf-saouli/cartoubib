@@ -1,0 +1,44 @@
+{
+ "built_from": {
+  "apl_medecins_generalistes.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_medecins_generalistes_xlsx",
+   "sha256": "21c73deff57dc7a83a3cd6fcfd5b5ceb8c7a40e98590a50b5b1194f2dd4d75a2"
+  },
+  "apl_infirmiers.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_infirmiers_xlsx",
+   "sha256": "88ccec68ad2785f61540d63cf45e28721ffaef9656b2df48a28cd22fd53a56fd"
+  },
+  "apl_chirurgiens_dentistes.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_chirurgiens_dentistes_xlsx",
+   "sha256": "4ea8993bdecd3f374956e660b911543d1db7311c89185e3c3c6703100e999d26"
+  },
+  "apl_kinesitherapeutes.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_kinesitherapeutes_xlsx",
+   "sha256": "0670e8b29c5fee5fddffaa6b9f53c5d5d9e49e5c7634b2ca423ac9cbbe8bf366"
+  },
+  "apl_sages_femmes.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateur_d_apl_aux_sages_femmes_xlsx",
+   "sha256": "3784b978041f66fd6fec88a529e9ceeca74cb29025bf2999f5d5d967499cb1dc"
+  },
+  "apl_deciles.xlsx": {
+   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/530_l-accessibilite-potentielle-localisee-apl/attachments/indicateurs_d_apl_moyens_par_dixiemes_de_population_xlsx",
+   "sha256": "32533d0bc1fa5bddc9a857e59204574477be06ba23cacd67b65e34c07fd25412"
+  },
+  "dossier-complet.parquet": {
+   "url": "https://static.data.gouv.fr/resources/base-du-dossier-complet-principaux-indicateurs-de-linsee-pour-toutes-les-communes-intercommunalites-departements-etc/d8cd6491-8284-4434-be53-278929b8099a/20261209-071605/dossier-complet.parquet",
+   "sha256": "13e8e0188f63a9723f9a6df90f27ed8cce11d6c7ac48efaf5f2984f7b412e636"
+  },
+  "communes-1000m.geojson.gz": {
+   "url": "https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/communes-1000m.geojson.gz",
+   "sha256": "2cf7e49db41f8a5603a578ecb8975ad4be236bb89a181c123065fdcbbe698d2c"
+  },
+  "communes-100m.geojson.gz": {
+   "url": "https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/communes-100m.geojson.gz",
+   "sha256": "4530cbf87a3af387c2da95935376f74b93eabd0a7595eacc5b7e0ed94a0b3778"
+  }
+ },
+ "live_api": {
+  "communes.json": "https://geo.api.gouv.fr/communes?fields=nom,code,codesPostaux&type=commune-actuelle,arrondissement-municipal",
+  "departements.json": "https://geo.api.gouv.fr/departements"
+ }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoubib : voir un médecin, commune par commune</title>
+<meta name="description" content="Carte de l'accès aux médecins généralistes pour chaque commune de France, et diagnostic simple de chaque territoire, à partir de données publiques.">
+<meta name="author" content="Youssouf SAOULI">
+<meta name="theme-color" content="#EEF3EA">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="canonical" href="https://yous-ai.github.io/cartoubib/">
+<meta property="og:url" content="https://yous-ai.github.io/cartoubib/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cartoubib", "url": "https://yous-ai.github.io/cartoubib/", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": ["fr", "en"], "isAccessibleForFree": true, "description": "L'accès aux médecins généralistes pour chaque commune de France, d'après des données publiques.", "author": {"@type": "Person", "name": "Youssouf SAOULI", "url": "https://github.com/yous-ai"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cartoubib">
+<meta property="og:title" content="Cartoubib : voir un médecin, commune par commune">
+<meta property="og:description" content="L'accès aux médecins généralistes pour chaque commune de France, d'après des données publiques.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://yous-ai.github.io/cartoubib/brand/og-fr.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="./"><img src="brand/logo-light-small.svg" alt="Cartoubib" width="198" height="42"></a>
+  <nav aria-label="Navigation">
+    <a href="./" aria-current="page" data-i18n="nav.map">Carte</a>
+    <a href="methode.html" data-i18n="nav.method">Méthode</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="stage">
+    <section class="panel">
+      <h1 data-i18n="home.title">Voir un médecin, ici, c'est facile ?</h1>
+      <div class="search">
+        <label for="q" data-i18n="search.label">Nom de commune ou code postal</label>
+        <input id="q" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" data-i18n-attr="placeholder:search.placeholder">
+        <ul id="hits" role="listbox" hidden data-i18n-attr="aria-label:search.label"></ul>
+        <p id="search-status" class="sr" role="status"></p>
+      </div>
+      <div id="home">
+        <p class="lead" data-i18n="home.lead"></p>
+        <dl class="facts">
+          <div><dt id="fact1">–</dt><dd data-i18n="home.fact1"></dd></div>
+          <div><dt id="fact2">–</dt><dd data-i18n="home.fact2"></dd></div>
+        </dl>
+        <p class="try"><span data-i18n="home.try"></span> <span id="examples"></span></p>
+      </div>
+      <div id="place" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="mapbox" aria-label="Carte / Map">
+      <canvas id="map" tabindex="0" role="application" data-i18n-attr="aria-label:map.label"></canvas>
+      <p id="map-state" class="map-state" role="status" data-i18n="map.loading"></p>
+      <div id="tip" class="tip" hidden></div>
+      <p id="hint" class="hint" hidden data-i18n="map.hint"></p>
+      <div class="zoom">
+        <button type="button" id="zin" data-i18n-attr="aria-label:map.in,title:map.in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="zout" data-i18n-attr="aria-label:map.out,title:map.out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="zfit" data-i18n-attr="aria-label:map.reset,title:map.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </section>
+
+    <section class="legend" aria-labelledby="legend-title">
+      <h2 id="legend-title" data-i18n="legend.title"></h2>
+      <ol id="legend"></ol>
+    </section>
+  </div>
+  <div id="diagnosis" hidden></div>
+</main>
+
+<footer>
+  <h2 data-i18n="foot.sources">Sources</h2>
+  <ul>
+    <li><a href="https://data.drees.solidarites-sante.gouv.fr/explore/dataset/530_l-accessibilite-potentielle-localisee-apl/information/" data-i18n="foot.s1"></a></li>
+    <li><a href="https://www.data.gouv.fr/datasets/base-du-dossier-complet-principaux-indicateurs-de-linsee-pour-toutes-les-communes-intercommunalites-departements-etc" data-i18n="foot.s2"></a></li>
+    <li><a href="https://www.data.gouv.fr/datasets/contours-administratifs" data-i18n="foot.s3"></a></li>
+  </ul>
+  <p data-i18n="foot.indep"></p>
+  <p><a href="methode.html" data-i18n="foot.method"></a><a href="https://github.com/yous-ai" data-i18n="foot.author"></a></p>
+</footer>
+<section id="sheet" class="sheet" aria-hidden="true"></section>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

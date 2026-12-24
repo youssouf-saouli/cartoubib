@@ -1,0 +1,9 @@
+data/raw/
+data/tmp/
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# private notes
+/LEARNING.md

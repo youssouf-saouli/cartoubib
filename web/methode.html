@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode — Cartoubib : voir un médecin, commune par commune</title>
+<meta name="description" content="Carte de l'accès aux médecins généralistes pour chaque commune de France, et diagnostic simple de chaque territoire, à partir de données publiques.">
+<meta name="author" content="Youssouf SAOULI">
+<meta name="theme-color" content="#EEF3EA">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cartoubib">
+<meta property="og:title" content="Cartoubib : voir un médecin, commune par commune">
+<meta property="og:description" content="L'accès aux médecins généralistes pour chaque commune de France, d'après des données publiques.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<!-- French picture by default; the English one is brand/og-en.png. Put the full https:// address here once the site is online. -->
+<meta property="og:image" content="brand/og-fr.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+<header class="top">
+  <a class="brand" href="./"><img src="brand/logo-light-small.svg" alt="Cartoubib" width="198" height="42"></a>
+  <nav aria-label="Navigation">
+    <a href="./" data-i18n="nav.map">Carte</a>
+    <a href="methode.html" aria-current="page" data-i18n="nav.method">Méthode</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+  </div>
+</header>
+
+<main id="main" class="method">
+<article data-only="fr">
+<h1>Méthode</h1>
+<p class="intro">D'où viennent les chiffres, comment ils sont assemblés, et ce qu'ils ne disent pas.</p>
+<h2 id="indice">L'indice d'accès aux médecins</h2>
+<p>L'indice s'appelle « accessibilité potentielle localisée » (APL). Il est calculé par la DREES, le service statistique du ministère de la Santé. Il estime le nombre de consultations, visites et téléconsultations de généraliste accessibles, par habitant et par an.</p>
+<p>Pour chaque commune, il met en balance deux choses :</p>
+<ul><li><b>L'offre autour de la commune.</b> Un médecin compte entièrement jusqu'à 10 minutes de trajet, pour deux tiers entre 10 et 15 minutes, pour un tiers entre 15 et 20 minutes, et plus du tout au-delà.</li>
+<li><b>La demande.</b> Les habitants qui se partagent ces médecins sont comptés selon leur âge, car on consulte davantage en vieillissant.</li></ul>
+<p>Nous affichons la version limitée aux médecins de <b>65 ans ou moins</b>, celle que la DREES met en avant pour 2024 (3,3 en moyenne). La version tous âges figure dans le tableau comparatif (3,7 en moyenne). L'écart entre les deux montre la part de l'offre assurée par des médecins de plus de 65 ans.</p>
+<h3>Les cinq niveaux</h3>
+<p>Le seuil de 2,5, en dessous ou à égalité duquel un territoire est dit « sous-dense », et celui de 4, au-dessus duquel il est « bien doté », viennent de la <a href="https://drees.solidarites-sante.gouv.fr/sites/default/files/er1144.pdf">DREES (Études et Résultats n° 1144)</a>. Elle les applique à des bassins de plusieurs communes et à l'indice tous âges ; nous les appliquons commune par commune à l'indice 65 ans ou moins. Les coupures à 1,5 et 5 sont les nôtres, pour nuancer la carte. Les mots « difficile » ou « facile » aussi : ce ne sont pas des termes officiels.</p>
+<h2 id="limites">Ce que l'indice ne dit pas</h2>
+<ul><li>Il ne dit pas si un médecin accepte de nouveaux patients, ni combien de temps il faut attendre.</li>
+<li>Il ne mesure pas la distance jusqu'au cabinet le plus proche. Une commune sans médecin peut avoir un bon indice grâce à ses voisines.</li>
+<li>Il suppose un trajet en voiture. Pour les ménages sans voiture, l'accès réel peut être plus difficile.</li>
+<li>Il ne compte ni les urgences, ni les médecins hospitaliers, ni la qualité des soins.</li>
+<li>C'est une moyenne : dans une grande ville, les quartiers peuvent être très différents.</li>
+<li>Ce n'est pas le zonage officiel qui ouvre droit aux aides à l'installation. Ce zonage est fixé par les agences régionales de santé.</li>
+<li>Les comparaisons d'une année à l'autre sont indicatives : la population de référence change et vieillit.</li></ul>
+<h2 id="donnees">Les données</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Thème</th><th scope="col">Source</th><th scope="col">Année</th></tr></thead><tbody>
+<tr><td>Accès aux généralistes, infirmiers, dentistes, kinésithérapeutes, sages-femmes</td><td>DREES, APL (Licence Ouverte 2.0)</td><td>2024, et 2022-2023 pour l'évolution</td></tr>
+<tr><td>Population, âge, voiture</td><td>Insee, recensement (Licence Ouverte 2.0)</td><td>2023, et 2017 pour l'évolution</td></tr>
+<tr><td>Niveau de vie, pauvreté</td><td>Insee, Filosofi (Licence Ouverte 2.0)</td><td>2023</td></tr>
+<tr><td>Commerces, services, nombre de généralistes</td><td>Insee, base permanente des équipements (Licence Ouverte 2.0)</td><td>2025</td></tr>
+<tr><td>Contours des communes</td><td>data.gouv.fr, contours administratifs (ODbL)</td><td>2026</td></tr>
+<tr><td>Codes postaux, noms des départements</td><td>geo.api.gouv.fr</td><td>décembre 2026</td></tr></tbody></table></div>
+<h2 id="calculs">Nos calculs</h2>
+<ul><li><b>Moyennes de département et de France.</b> Comme la DREES le demande, chaque commune pèse selon sa population ajustée à l'âge. Notre moyenne nationale (3,26) retrouve celle que la DREES publie.</li>
+<li><b>Part des habitants sous un seuil.</b> Elle se calcule avec la population réelle.</li>
+<li><b>Paris, Lyon et Marseille.</b> L'indice est publié par arrondissement ; celui de la ville en est la moyenne pondérée.</li>
+<li><b>Services du quotidien.</b> Nous regardons si huit services existent dans la commune : boulangerie, alimentation (épicerie, supérette, supermarché ou hypermarché), pharmacie, généraliste, infirmier, école, bibliothèque, station-service. L'Insee ne liste que ce qui existe : une absence de ligne est lue comme zéro.</li>
+<li><b>Ménages sans voiture.</b> Résidences principales moins celles qui ont au moins une voiture.</li>
+<li><b>Communes semblables.</b> Les huit plus proches par la population, la densité, la part de 65 ans ou plus et le niveau de vie s'il est diffusé. L'outre-mer est comparé à l'outre-mer, et les arrondissements entre eux.</li></ul>
+<h2 id="regles">Les règles du diagnostic</h2>
+<p>Le texte n'est pas rédigé à la main. Chaque phrase apparaît quand un chiffre franchit une limite fixe :</p>
+<ul><li>« proche de la moyenne du département » : écart de 10 % ou moins ;</li><li>médecins âgés signalés : 20 % de l'offre ou plus vient de médecins de plus de 65 ans ;</li><li>évolution signalée : au moins 0,3 consultation de différence depuis 2022 ;</li><li>population « plus âgée » ou « plus jeune » : 3 points d'écart ou plus avec la France ;</li><li>niveau de vie « proche » : écart de 5 % ou moins ;</li><li>pauvreté signalée : 3 points d'écart ou plus ;</li><li>« plus » ou « moins » de services : au moins 2 d'écart avec les communes semblables ;</li><li>infirmiers en point d'appui : plus de 20 % au-dessus de la moyenne.</li></ul>
+<p>Ces limites sont nos choix. Elles décrivent, elles n'expliquent pas : un point signalé n'est pas une cause.</p>
+<h2 id="manques">Données manquantes</h2>
+<ul><li><b>Mayotte</b> n'est couverte ni par l'indice de la DREES, ni par les fichiers de recensement et de revenus utilisés ici.</li>
+<li><b>Revenus.</b> L'Insee ne diffuse pas le niveau de vie des plus petites communes, et le taux de pauvreté pour encore moins d'entre elles. Nous affichons « n.d. », jamais une estimation.</li>
+<li><b>Limites de communes.</b> Quatre communes du Cantal (Celles, Chalinargues, Chavagnac, Sainte-Anastasie) ont été recréées et n'ont pas encore d'indice. Celui de Neussargues-Moissac porte sur l'ancien périmètre.</li>
+<li><b>Petites communes.</b> L'Insee déconseille de détailler les chiffres sous 2&#8239;000 habitants : à lire comme des ordres de grandeur.</li></ul>
+<h2 id="vie-privee">Vie privée</h2>
+<p>Le site ne publie aucun nom de médecin, seulement des totaux par commune. Il ne dépose pas de cookie et ne mesure pas votre visite. Seul votre choix de langue est gardé, dans votre navigateur.</p>
+</article>
+<article data-only="en" hidden>
+<h1>Method</h1>
+<p class="intro">Where the figures come from, how they are put together, and what they do not say.</p>
+<h2>The index of access to doctors</h2>
+<p>The index is called “local potential accessibility” (APL in French). It is computed by DREES, the statistics office of the French Ministry of Health. It estimates how many GP consultations, home visits and teleconsultations are within reach, per resident per year.</p>
+<p>For each town it weighs two things:</p>
+<ul><li><b>Supply around the town.</b> A GP counts in full up to 10 minutes' travel, two thirds between 10 and 15 minutes, one third between 15 and 20 minutes, and not at all beyond.</li>
+<li><b>Demand.</b> The residents who share those GPs are counted according to age, because people see a doctor more often as they grow older.</li></ul>
+<p>We show the version limited to GPs <b>aged 65 or under</b>, the one DREES puts forward for 2024 (3.3 on average). The all-ages version is in the comparison table (3.7 on average). The gap between the two shows how much supply comes from GPs over 65.</p>
+<h3>The five levels</h3>
+<p>The 2.5 threshold, at or below which an area is called under-served, and the threshold of 4, above which it is well served, come from <a href="https://drees.solidarites-sante.gouv.fr/sites/default/files/er1144.pdf">DREES (Études et Résultats no. 1144, in French)</a>. DREES applies them to groups of towns and to the all-ages index; we apply them town by town to the 65-or-under index. The cuts at 1.5 and 5 are ours, to add nuance to the map. So are the words “hard” and “easy”: they are not official terms.</p>
+<h2>What the index does not say</h2>
+<ul><li>It does not say whether a doctor takes new patients, or how long the wait is.</li>
+<li>It does not measure the distance to the nearest practice. A town without a doctor can score well thanks to its neighbours.</li>
+<li>It assumes travel by car. For households without one, real access may be harder.</li>
+<li>It leaves out emergency departments, hospital doctors and quality of care.</li>
+<li>It is an average: in a large city, neighbourhoods can differ widely.</li>
+<li>It is not the official zoning that opens the right to set-up grants. Regional health agencies decide that zoning.</li>
+<li>Year-to-year comparisons are indicative: the reference population changes and grows older.</li></ul>
+<h2>The data</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Topic</th><th scope="col">Source</th><th scope="col">Year</th></tr></thead><tbody>
+<tr><td>Access to GPs, nurses, dentists, physiotherapists, midwives</td><td>DREES, APL (Licence Ouverte 2.0)</td><td>2024, and 2022–2023 for the trend</td></tr>
+<tr><td>Population, age, cars</td><td>INSEE, census (Licence Ouverte 2.0)</td><td>2023, and 2017 for the trend</td></tr>
+<tr><td>Standard of living, poverty</td><td>INSEE, Filosofi (Licence Ouverte 2.0)</td><td>2023</td></tr>
+<tr><td>Shops, services, number of GPs</td><td>INSEE, permanent database of facilities (Licence Ouverte 2.0)</td><td>2025</td></tr>
+<tr><td>Town boundaries</td><td>data.gouv.fr, administrative boundaries (ODbL)</td><td>2026</td></tr>
+<tr><td>Postcodes, department names</td><td>geo.api.gouv.fr</td><td>December 2026</td></tr></tbody></table></div>
+<h2>Our calculations</h2>
+<ul><li><b>Department and national averages.</b> As DREES asks, each town weighs according to its age-adjusted population. Our national average (3.26) matches the one DREES publishes.</li>
+<li><b>Share of residents below a threshold.</b> This uses the real population.</li>
+<li><b>Paris, Lyon and Marseille.</b> The index is published by arrondissement; the city figure is their weighted average.</li>
+<li><b>Everyday services.</b> We check whether eight services exist in the town: bakery, food shop (grocer, convenience store, supermarket or hypermarket), pharmacy, GP, nurse, school, library, petrol station. INSEE only lists what exists: a missing row is read as zero.</li>
+<li><b>Households without a car.</b> Main homes minus those with at least one car.</li>
+<li><b>Similar towns.</b> The eight closest by population, density, share of people aged 65 or over and, where released, standard of living. Overseas towns are compared with overseas towns, and arrondissements with each other.</li></ul>
+<h2 id="rules">The rules behind the diagnosis</h2>
+<p>The text is not written by hand. Each sentence appears when a figure crosses a fixed limit:</p>
+<ul><li>“close to the department average”: a gap of 10% or less;</li><li>older GPs flagged: 20% or more of supply comes from GPs over 65;</li><li>trend flagged: a difference of at least 0.3 visits since 2022;</li><li>population “older” or “younger”: 3 points or more away from France;</li><li>standard of living “close”: a gap of 5% or less;</li><li>poverty flagged: 3 points or more away;</li><li>“more” or “fewer” services: at least 2 away from similar towns;</li><li>nurses as a plus: more than 20% above average.</li></ul>
+<p>These limits are our choices. They describe, they do not explain: a flagged point is not a cause.</p>
+<h2>Missing data</h2>
+<ul><li><b>Mayotte</b> is covered neither by the DREES index nor by the census and income files used here.</li>
+<li><b>Income.</b> INSEE does not release the standard of living of the smallest towns, and releases the poverty rate for fewer still. We show “n/a”, never an estimate.</li>
+<li><b>Boundary changes.</b> Four towns in Cantal (Celles, Chalinargues, Chavagnac, Sainte-Anastasie) were re-created and have no index yet. The one for Neussargues-Moissac covers the former area.</li>
+<li><b>Small towns.</b> INSEE advises against detailed figures under 2,000 residents: read them as orders of magnitude.</li></ul>
+<h2>Privacy</h2>
+<p>The site publishes no doctor's name, only totals per town. It sets no cookie and does not measure your visit. Only your language choice is kept, in your browser.</p>
+</article>
+</main>
+
+<footer>
+  <h2 data-i18n="foot.sources">Sources</h2>
+  <ul>
+    <li><a href="https://data.drees.solidarites-sante.gouv.fr/explore/dataset/530_l-accessibilite-potentielle-localisee-apl/information/" data-i18n="foot.s1"></a></li>
+    <li><a href="https://www.data.gouv.fr/datasets/base-du-dossier-complet-principaux-indicateurs-de-linsee-pour-toutes-les-communes-intercommunalites-departements-etc" data-i18n="foot.s2"></a></li>
+    <li><a href="https://www.data.gouv.fr/datasets/contours-administratifs" data-i18n="foot.s3"></a></li>
+  </ul>
+  <p data-i18n="foot.indep"></p>
+  <p><a href="methode.html" data-i18n="foot.method"></a><a href="https://github.com/yous-ai" data-i18n="foot.author"></a></p>
+</footer>
+<script type="module" src="js/method.js"></script>
+</body>
+</html>
