@@ -3,7 +3,7 @@ let dict = {};
 export let lang = 'fr';
 
 function initial() {
-  try { const saved = localStorage.getItem(KEY); if (saved === 'fr' || saved === 'en') return saved; } catch { /* storage blocked */ }
+  try { const saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY); if (saved === 'fr' || saved === 'en') return saved; } catch { /* storage blocked */ }
   return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
 }
 
